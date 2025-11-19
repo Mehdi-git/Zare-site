@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Illustrative Artist Portfolio</title>
+    <!-- Load Tailwind CSS from CDN (no external CSS file needed) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chalk-like display font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
+    <script>
+        // Custom Tailwind configuration for light theme and illustrative font
+      tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-bg': '#fcfcfc', 
+                        'sidebar-bg': '#fff',    
+                        'text-dark': '#333333',  
+                        'accent': '#00ADB5',     
+                        'accent-dark': '#00797d', 
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'], 
+                        // Using 'Handlee' for the artistic display font
+                        display: ['"Handlee"', 'cursive', 'Inter', 'sans-serif'], 
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth in-page scrolling for anchor navigation */
+        html { scroll-behavior: smooth; }
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background-color: #ddd; border-radius: 4px; }
+        ::-webkit-scrollbar-track { background: #fcfcfc; }
+        
+        /* Dark mode styles */
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #e8e8e8;
+        }
+        
+        body.dark-mode .bg-primary-bg { background-color: #1a1a1a; }
+        body.dark-mode .sidebar-bg { background-color: #252525; }
+        body.dark-mode .text-dark { color: #f0f0f0; }
+        body.dark-mode .bg-sidebar-bg { background-color: #252525; }
+        body.dark-mode .border-gray-100 { border-color: #404040; }
+        body.dark-mode .bg-gray-50 { background-color: #303030; }
+        body.dark-mode .text-gray-500 { color: #b0b0b0; }
+        body.dark-mode .text-gray-600 { color: #c0c0c0; }
+        body.dark-mode .text-gray-400 { color: #888888; }
+        body.dark-mode .text-accent-dark { color: #4dd9e8; }
+        body.dark-mode .text-text-dark { color: #f0f0f0; }
+        body.dark-mode .hover\:bg-gray-100:hover { background-color: #333333; }
+        body.dark-mode p { color: #d0d0d0; }
+        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4 { color: #f0f0f0; }
+        body.dark-mode .shadow-md { box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5); }
+        body.dark-mode .shadow-xl { box-shadow: 0 20px 25px rgba(0, 0, 0, 0.6); }
+        body.dark-mode .shadow-2xl { box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7); }
+        
+        /* Theme toggle button */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 40;
+            background: linear-gradient(135deg, #00ADB5, #00797d);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 173, 181, 0.4);
+            transition: all 0.3s ease;
+            font-size: 24px;
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 173, 181, 0.6);
+        }
+        
+        .theme-toggle:active {
+            transform: scale(0.95);
+        }
+
+        /* Custom cartoon mushroom cursor (red cap). Hotspot at center (32 32). */
+        /* If browser doesn't support SVG cursor, falls back to auto */
+        /* Apply to common interactive elements and media so cursor doesn't revert to default */
+        body, a, button, .nav-item, .group, img, video {
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g><ellipse cx='32' cy='24' rx='22' ry='12' fill='%23e63946'/><circle cx='22' cy='20' r='3' fill='%23ffffff'/><circle cx='32' cy='16' r='2.5' fill='%23ffffff'/><circle cx='42' cy='20' r='3' fill='%23ffffff'/><rect x='26' y='28' width='12' height='22' rx='4' fill='%23ffd9b3'/><circle cx='28' cy='34' r='1.4' fill='%23000'/><circle cx='36' cy='34' r='1.4' fill='%23000'/><path d='M26 40c3 5 9 5 12 0' stroke='%23000' stroke-width='1.6' stroke-linecap='round' fill='none'/></g></svg>") 32 32, auto;
+        }
+
+        /* Add higher-specificity rules for images/videos inside the gallery containers */
+        #illustration-grid img, #illustration-grid video, #animation-grid img, #animation-grid video, .group img, .group video {
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g><ellipse cx='32' cy='24' rx='22' ry='12' fill='%23e63946'/><circle cx='22' cy='20' r='3' fill='%23ffffff'/><circle cx='32' cy='16' r='2.5' fill='%23ffffff'/><circle cx='42' cy='20' r='3' fill='%23ffffff'/><rect x='26' y='28' width='12' height='22' rx='4' fill='%23ffd9b3'/><circle cx='28' cy='34' r='1.4' fill='%23000'/><circle cx='36' cy='34' r='1.4' fill='%23000'/><path d='M26 40c3 5 9 5 12 0' stroke='%23000' stroke-width='1.6' stroke-linecap='round' fill='none'/></g></svg>") 32 32, auto;
+        }
+        
+        .nav-item {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            cursor: pointer;
+            padding: 8px 16px;
+            margin: 4px 0;
+            border-radius: 8px;
+            transition: all 0.2s ease-in-out;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .illustrative-line {
+            background-color: #eee;
+            height: 2px;
+            width: 100%;
+            margin: 16px 0;
+        }
+        
+        body.dark-mode .illustrative-line { background-color: #333; }
+
+        /* Layout: fixed left sidebar column + main content to the right */
+        .main-grid {
+            display: block;
+        }
+
+        /* Apply a chalky display font to the sidebar artist name and navigation items */
+        #sidebar h1, #sidebar .nav-item, #mobile-menu h1, #mobile-menu .nav-item {
+            font-family: 'Chewy', 'Handlee', cursive;
+        }
+
+        /* Fixed sidebar column */
+        #sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 280px;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 30;
+        }
+
+        /* Main content sits to the right of the fixed sidebar */
+        #main-content {
+            margin-left: 280px;
+        }
+
+        /* Mobile tweak: narrower sidebar on very small screens */
+        @media (max-width: 420px) {
+            #sidebar {
+                width: 220px;
+            }
+            #main-content {
+                margin-left: 220px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-primary-bg text-text-dark font-sans min-h-screen">
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle" title="Toggle dark/light mode">🌙</button>
+    
+    <script type="module">
+        // Placeholder for Firebase initialization and user authentication setup
+        var firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        var appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    </script>
+
+    <!-- Main Application Grid -->
+    <div class="main-grid min-h-screen shadow-lg">
+
+        <!-- Left Sidebar Navigation (Persistent Vertical Column) -->
+        <aside id="sidebar" class="bg-sidebar-bg p-8 pt-10 sticky top-0 h-screen overflow-y-auto block border-r border-gray-100">
+            <div class="text-center mb-10">
+               <div class="w-24 h-24 mx-auto mb-3 bg-gray-200 rounded-full flex items-center justify-center border-2 border-accent overflow-hidden">
+                  <img src="images\artist-picture\profile-picture.png" alt="Profile" class="w-full h-full object-cover">
+                     </div>
+                <h1 class="text-2xl font-display text-text-dark tracking-wide">
+                    Fatemeh Zare
+                </h1>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="space-y-1">
+                <a id="nav-home" class="nav-item text-text-dark hover:bg-gray-100" href="#home">
+                    Home
+                </a>
+                <a id="nav-animation" class="nav-item text-text-dark hover:bg-gray-100" href="#animation">
+                    Animation
+                </a>
+                <a id="nav-portfolio" class="nav-item text-text-dark hover:bg-gray-100" href="#portfolio">
+                    Illustrations
+                </a>
+                <a id="nav-resume" class="nav-item text-text-dark hover:bg-gray-100" href="#resume">
+                    About      
+                </a>
+                <a id="nav-contact" class="nav-item text-text-dark hover:bg-gray-100" href="#contact">
+                    Contact
+                </a>
+            </nav>
+            
+            
+        </aside>
+
+        <!-- Main Content Area (Scrollable) -->
+        <div id="main-content" class="p-4 sm:p-8 md:p-12 overflow-y-auto max-w-full mx-auto flex-grow">
+            
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-button" class="md:hidden fixed top-4 right-4 z-20 bg-sidebar-bg p-3 rounded-full shadow-lg border border-gray-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+            
+            <!-- Mobile Dropdown Menu (Overlay) -->
+            <nav id="mobile-menu" class="fixed inset-0 bg-sidebar-bg p-8 z-30 transform -translate-x-full transition-transform duration-300 md:hidden">
+                <button id="close-mobile-menu" class="absolute top-4 right-4 text-3xl text-text-dark">&times;</button>
+                <div class="text-center mb-10 mt-6">
+                    <h1 class="text-3xl font-display text-text-dark tracking-wide">
+                        Fatemeh Zare
+                    </h1>
+                </div>
+                <div class="space-y-2 flex flex-col items-center">
+                    <a id="mobile-nav-home" class="nav-item text-text-dark hover:bg-gray-100 w-3/4 text-center" href="#home">Home</a>
+                    <a id="mobile-nav-animation" class="nav-item text-text-dark hover:bg-gray-100 w-3/4 text-center" href="#animation">Animation</a>
+                    <a id="mobile-nav-portfolio" class="nav-item text-text-dark hover:bg-gray-100 w-3/4 text-center" href="#portfolio">Illustrations</a>
+                    <a id="mobile-nav-resume" class="nav-item text-text-dark hover:bg-gray-100 w-3/4 text-center" href="#resume">About / CV</a>
+                    <a id="mobile-nav-contact" class="nav-item text-text-dark hover:bg-gray-100 w-3/4 text-center" href="#contact">Contact</a>
+                </div>
+            </nav>
+
+
+            <!-- ---------------------------------------------------- -->
+            <!-- SECTION 1: HOME (Welcome Message) -->
+            <!-- ---------------------------------------------------- -->
+            <section id="home" class="content-section relative min-h-screen flex items-center justify-center mb-16">
+                
+                <!-- PAGE CONTENT WRAPPER -->
+                <div class="relative z-10 text-center w-full pt-16 pb-12 px-4 bg-sidebar-bg p-10 rounded-3xl shadow-2xl border border-gray-200">
+                    
+                    <!-- HERO ANIMATION (above tagline) - GIF version -->
+                    <div class="mx-auto mb-6 w-full max-w-3xl">
+                        <img
+                            src="images/animation/hero-loop.gif"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x200/e9f3f4/00797d?text=Hero+Animation'"
+                            alt="Decorative animated illustration"
+                            class="w-full h-auto rounded-xl shadow-lg object-cover aspect-video"
+                            loading="lazy"
+                        />
+                    </div>
+
+                    <!-- THE BIG, ARTISTIC TAGLINE -->
+                    <h2 class="text-text-dark font-display font-light leading-snug tracking-tighter" style="font-size: clamp(1.8rem, 5vw, 3.5rem);">
+                        My creative cave where stories sizzle and stinky characters fry.
+                    </h2>
+                    
+                    
+                    <!-- 'More' button removed as requested -->
+                </div>
+            </section>
+            <!-- ---------------------------------------------------- -->
+            <!-- SECTION 2: ANIMATION PORTFOLIO (GIF Focused) -->
+            <!-- ---------------------------------------------------- -->
+            <section id="animation" class="content-section mb-16">
+                <div id="animation-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Animation GIFs will be inserted here by JavaScript's generateAnimationGrid() -->
+                </div>
+            </section>
+
+            <!-- ---------------------------------------------------- -->
+            <!-- SECTION 3: ILLUSTRATION PORTFOLIO -->
+            <!-- ---------------------------------------------------- -->
+            <section id="portfolio" class="content-section flex justify-center mb-16">
+                <!-- Illustration Grid Container - Populated by JavaScript -->
+                <div id="illustration-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6 justify-items-center max-w-6xl w-full">
+                    <!-- Images will be inserted here by JavaScript's generateIllustrationGrid() -->
+                </div>
+            </section>
+
+            <!-- ---------------------------------------------------- -->
+            <!-- SECTION 4: RESUME / ABOUT -->
+            <!-- ---------------------------------------------------- -->
+            <section id="resume" class="content-section mb-16">
+                <div class="max-w-4xl mx-auto bg-sidebar-bg p-6 sm:p-8 rounded-xl shadow-xl border border-gray-100">
+                    <!-- Contact Info -->
+                    <div class="mb-8 text-center border-b pb-6">
+                        <h3 class="text-2xl font-bold text-accent-dark">Fatemeh Zare</h3>
+                        <p class="text-gray-500 mt-1">
+                            Illustrator & Animation Artist | The Netherlands
+                        </p>
+                    </div>
+
+                    <!-- Professional Summary / Artist Statement -->
+                    <div class="mb-10">
+                        <h4 class="text-xl font-semibold text-text-dark mb-3 border-b-2 border-accent-dark pb-1 inline-block">About Me</h4>
+                        <p class="text-gray-600 leading-relaxed mt-3">
+                            In my cave where I smell no human, I craft my stories and fry my characters. Suddenly, I turn into a fly trapped in a box with my creatures. If I explode every single stinky idea pours out of my existence.
+                        </p>
+                        <p class="text-gray-600 leading-relaxed mt-3">
+                            I’m an illustrator and animation artist from Iran, now wandering and creating in the Netherlands. My journey has taken me through Iran, India, and now here, each place leaving traces in how I see, feel, and draw the world. Observation is my favorite act of love; I study humans, our habits, absurdities, and quiet existential moments with a curious eye and a gentle sense of humor. For me, art is both a playground and philosophy. It’s how I question and celebrate being alive. I find joy in the simple miracle of creating something from nothing, a line, a thought, a heartbeat that turns into an image. Illustration was my first language, but soon my ideas began to move, to breathe, and demanded motion. That’s how animation and I found each other. Since then, I’ve brought two short films to life, each one an attempt to capture the strange, beautiful pulse of being human. I continue to use the power of animation to touch humans and tickle their existence.
+                        </p>
+                    </div>
+                    
+                    <!-- Current Focus -->
+                    <div class="mb-10">
+                        <h4 class="text-xl font-semibold text-text-dark mb-4 border-b-2 border-accent-dark pb-1 inline-block">Current Focus</h4>
+                        <p class="text-gray-600 leading-relaxed mt-3">
+                            I am currently developing a short animated documentary exploring the emotions and shared experiences of migrants following immigration to the Netherlands. This project is fueled by curiosity and authentic personal narratives from the migrant community.
+                        </p>
+                    </div>
+
+                    <!-- Education (Replacing Work Experience) -->
+                    <div class="mb-10">
+                        <h4 class="text-xl font-semibold text-text-dark mb-4 border-b-2 border-accent-dark pb-1 inline-block">Education</h4>
+                        <div class="space-y-6 pt-3">
+                            <!-- MA, Animation -->
+                            <div class="flex justify-between flex-wrap items-start">
+                                <div>
+                                    <p class="text-lg font-medium text-accent-dark">MA, Animation</p>
+                                    <p class="text-gray-500 text-sm">MIVC, St. Joost, Avans University of Applied Science</p>
+                                </div>
+                                <span class="text-sm text-gray-400 min-w-max">09/2023 – 08/2024</span>
+                            </div>
+                            <!-- MFA, Illustration -->
+                            <div class="flex justify-between flex-wrap items-start">
+                                <div>
+                                    <p class="text-lg font-medium text-accent-dark">MFA, Illustration</p>
+                                    <p class="text-gray-500 text-sm">Faculty of Art and Architecture (IAUCTB), Tehran, Iran</p>
+                                </div>
+                                <span class="text-sm text-gray-400 min-w-max">09/2014 – 09/2017</span>
+                                <p class="text-gray-600 text-sm w-full mt-1">
+                                    Thesis Title: “Image of Woman in Shiraz School Miniature.”
+                                </p>
+                            </div>
+                            <!-- BVA, Visual Arts -->
+                            <div class="flex justify-between flex-wrap items-start">
+                                <div>
+                                    <p class="text-lg font-medium text-accent-dark">BVA, Visual Arts (Applied Art)</p>
+                                    <p class="text-gray-500 text-sm">College of Fine Arts, Karnataka Chitrakala Parishath, Bangalore, India</p>
+                                </div>
+                                <span class="text-sm text-gray-400 min-w-max">08/2009 – 04/2013</span>
+                                <p class="text-gray-600 text-sm w-full mt-1">
+                                    Graduated with First-Class Honours.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clients (Logo Grid) -->
+                     <div>
+                        <h4 class="text-xl font-semibold text-text-dark mb-4 border-b-2 border-accent-dark pb-1 inline-block">Clients & Collaborations</h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-6 mt-6 items-center">
+                            <!-- Logos updated to use the new path: images/client-logos/client-logo-XX.png -->
+                            <div class="p-2 bg-white rounded-lg shadow-md hover:shadow-lg transition duration-200">
+                                <img src="images/client-logos/client-logo-01.png" onerror="this.onerror=null;this.src='https://placehold.co/100x50/f4f4f4/00ADB5?text=Client+01'" alt="Client Logo 01" class="w-full h-auto opacity-80 hover:opacity-100">
+                            </div>
+                            <div class="p-2 bg-white rounded-lg shadow-md hover:shadow-lg transition duration-200">
+                                <img src="images/client-logos/client-logo-02.png" onerror="this.onerror=null;this.src='https://placehold.co/100x50/f4f4f4/333333?text=Client+02'" alt="Client Logo 02" class="w-full h-auto opacity-80 hover:opacity-100">
+                            </div>
+                            <div class="p-2 bg-white rounded-lg shadow-md hover:shadow-lg transition duration-200">
+                                <img src="images/client-logos/client-logo-03.png" onerror="this.onerror=null;this.src='https://placehold.co/100x50/f4f4f4/00797d?text=Client+03'" alt="Client Logo 03" class="w-full h-auto opacity-80 hover:opacity-100">
+                            </div>
+                            <div class="p-2 bg-white rounded-lg shadow-md hover:shadow-lg transition duration-200">
+                                <img src="images/client-logos/client-logo-04.png" onerror="this.onerror=null;this.src='https://placehold.co/100x50/f4f4f4/00ADB5?text=Client+04'" alt="Client Logo 04" class="w-full h-auto opacity-80 hover:opacity-100">
+                            </div>
+                            <div class="p-2 bg-white rounded-lg shadow-md hover:shadow-lg transition duration-200">
+                                <img src="images/client-logos/client-logo-05.png" onerror="this.onerror=null;this.src='https://placehold.co/100x50/f4f4f4/333333?text=Client+05'" alt="Client Logo 05" class="w-full h-auto opacity-80 hover:opacity-100">
+                            </div>
+                            <div class="p-2 bg-white rounded-lg shadow-md hover:shadow-lg transition duration-200">
+                                <img src="images/client-logos/client-logo-06.png" onerror="this.onerror=null;this.src='https://placehold.co/100x50/f4f4f4/00797d?text=Client+06'" alt="Client Logo 06" class="w-full h-auto opacity-80 hover:opacity-100">
+                            </div>
+                            <div class="p-2 bg-white rounded-lg shadow-md hover:shadow-lg transition duration-200">
+                                <img src="images/client-logos/client-logo-07.png" onerror="this.onerror=null;this.src='https://placehold.co/100x50/f4f4f4/00ADB5?text=Client+07'" alt="Client Logo 07" class="w-full h-auto opacity-80 hover:opacity-100">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ---------------------------------------------------- -->
+            <!-- SECTION 5: CONTACT ME -->
+            <!-- ---------------------------------------------------- -->
+            <section id="contact" class="content-section mb-16">
+                <div class="max-w-2xl mx-auto bg-sidebar-bg p-6 sm:p-8 rounded-xl shadow-xl border border-gray-100">
+                    <!-- Contact Header -->
+                    <div class="mb-12 text-center">
+                        <h3 class="text-3xl font-display text-text-dark mb-2">Get in Touch</h3>
+                        <p class="text-gray-600">I would love to hear from you!</p>
+                    </div>
+
+                    <!-- Social Media Icons -->
+                    <div class="flex justify-center items-center gap-12 sm:gap-16">
+                        <!-- Gmail Icon -->
+                        <a href="mailto:BeakTooz@gmail.com" title="Send Email" class="group relative transform transition duration-300 hover:scale-110">
+                            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center shadow-lg group-hover:shadow-xl" style="background-color: #EA4335;">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 sm:w-12 sm:h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                </svg>
+                            </div>
+                            <span class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-sm font-semibold text-text-dark whitespace-nowrap opacity-0 group-hover:opacity-100 transition duration-300">Gmail</span>
+                        </a>
+
+                        <!-- LinkedIn Icon -->
+                        <a href="https://www.linkedin.com/in/fatemehzare-art" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" class="group relative transform transition duration-300 hover:scale-110">
+                            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center shadow-lg group-hover:shadow-xl" style="background-color: #0A66C2;">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 sm:w-12 sm:h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.39v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                </svg>
+                            </div>
+                            <span class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-sm font-semibold text-text-dark whitespace-nowrap opacity-0 group-hover:opacity-100 transition duration-300">LinkedIn</span>
+                        </a>
+
+                        <!-- Instagram Icon -->
+                        <a href="https://www.instagram.com/_fatemeh.zare/" target="_blank" rel="noopener noreferrer" title="Instagram Profile" class="group relative transform transition duration-300 hover:scale-110">
+                            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center shadow-lg group-hover:shadow-xl" style="background: linear-gradient(45deg, #405DE6, #5B51D8, #833AB4, #C13584, #E1306C, #FD1D1D);">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 sm:w-12 sm:h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4c0 3.2-2.6 5.8-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2m-.5 2c-2.1 0-3.8 1.7-3.8 3.8v8.4c0 2.1 1.7 3.8 3.8 3.8h8.4c2.1 0 3.8-1.7 3.8-3.8V7.8c0-2.1-1.7-3.8-3.8-3.8H7.3m9.2 1.8a1 1 0 1 1 0 2 1 1 0 0 1 0-2M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+                                </svg>
+                            </div>
+                            <span class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-sm font-semibold text-text-dark whitespace-nowrap opacity-0 group-hover:opacity-100 transition duration-300">Instagram</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Site Footer: placed at bottom of page -->
+    <footer class="w-full text-center text-sm text-gray-400 mt-8 mb-6">
+        &copy; 2025. All work by Fatemeh Zare.
+    </footer>
+
+    <script>
+        // --- Core Functions ---
+
+        /**
+         * Dynamically generates the grid of 44 illustration images (01.jpg through 44.jpg)
+         * located in the images/illustration/ folder and injects it into #illustration-grid.
+         */
+        function generateIllustrationGrid() {
+            var gridContainer = document.getElementById('illustration-grid');
+            if (!gridContainer) return;
+
+            var gridHtml = '';
+            // We'll generate 44 placeholder images to show a substantial gallery
+            for (var i = 1; i <= 44; i++) {
+                // Pad number with a leading zero (e.g., 1 -> '01', 10 -> '10')
+                var fileName = String(i).padStart(2, '0') + '.jpg';
+                var imagePath = `images/illustration/${fileName}`;
+                
+                // Placeholder text for the onerror fallback
+                var fallbackText = `Art ${i}`;
+                var placeholderUrl = `https://placehold.co/400x500/e9f3f4/00797d?text=${fallbackText}`;
+
+                gridHtml += `
+                    <div class="group relative bg-gray-50 rounded-lg overflow-visible shadow-md transition duration-300 hover:shadow-2xl hover:scale-[1.75] hover:z-50 w-full aspect-square flex items-center justify-center cursor-pointer">
+                        <img 
+                            src="${imagePath}" 
+                            onerror="this.onerror=null;this.src='${placeholderUrl}'" 
+                            alt="Illustration ${i} by Fatemeh Zare" 
+                            class="w-full h-full object-contain transition duration-300 group-hover:brightness-110"
+                        >
+                    </div>
+                `;
+            }
+            gridContainer.innerHTML = gridHtml;
+        }
+
+        /**
+         * Dynamically generates animation cards from images/animation/02.mp4 through 09.mp4
+         */
+        function generateAnimationGrid() {
+            var gridContainer = document.getElementById('animation-grid');
+            if (!gridContainer) return;
+
+            var gridHtml = '';
+            // Generate cards for animations 02 to 09
+            for (var i = 2; i <= 10; i++) {
+                var fileName = String(i).padStart(2, '0') + '.mp4';
+                var videoPath = `images/animation/${fileName}`;
+                var fallbackText = `Animation ${i}`;
+
+                gridHtml += `
+                    <div class="bg-sidebar-bg p-4 rounded-xl shadow-xl border border-gray-100" 
+                         onmouseenter="this.querySelector('video').play()" 
+                         onmouseleave="this.querySelector('video').pause(); this.querySelector('video').currentTime = 0;">
+                        <div class="flex justify-center p-2 bg-gray-50 rounded-lg">
+                            <video 
+                                src="${videoPath}" 
+                                muted playsinline loop preload="metadata"
+                                class="rounded-lg border-2 border-accent shadow-md w-full h-auto object-cover aspect-video"
+                            >
+                                <p>Your browser does not support HTML5 video.</p>
+                            </video>
+                        </div>
+                    </div>
+                `;
+            }
+            gridContainer.innerHTML = gridHtml;
+        }
+        function showSection(sectionId) {
+            var sections = document.querySelectorAll('.content-section');
+            sections.forEach(function(section) {
+                section.classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+
+            // --- Update Navigation Active State ---
+            var navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(function(item) {
+                item.classList.remove('text-accent', 'bg-gray-100');
+                item.classList.add('text-text-dark', 'hover:bg-gray-100');
+            });
+
+            // Map section IDs to their corresponding nav IDs (desktop and mobile)
+            var activeDesktopNavId = `nav-${sectionId}`;
+            var activeMobileNavId = `mobile-nav-${sectionId}`;
+
+            // Set desktop active state
+            var activeNav = document.getElementById(activeDesktopNavId);
+            if (activeNav) {
+                activeNav.classList.add('text-accent', 'bg-gray-100');
+                activeNav.classList.remove('text-text-dark', 'hover:bg-gray-100');
+            }
+
+            // Set mobile active state
+            var activeMobileNav = document.getElementById(activeMobileNavId);
+             if (activeMobileNav) {
+                activeMobileNav.classList.add('text-accent', 'bg-gray-100');
+                activeMobileNav.classList.remove('text-text-dark', 'hover:bg-gray-100');
+            }
+
+
+            // Close mobile menu after selection
+            var mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu && !mobileMenu.classList.contains('-translate-x-full')) {
+                 mobileMenu.classList.add('transform', '-translate-x-full');
+            }
+        }
+        
+        // --- Mobile Menu Toggle ---
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.remove('transform', '-translate-x-full');
+        });
+
+        document.getElementById('close-mobile-menu').addEventListener('click', function() {
+             document.getElementById('mobile-menu').classList.add('transform', '-translate-x-full');
+        });
+
+        // Close mobile overlay when any in-page anchor is clicked
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function() {
+                var mobileMenu = document.getElementById('mobile-menu');
+                if (mobileMenu && !mobileMenu.classList.contains('-translate-x-full')) {
+                    mobileMenu.classList.add('transform', '-translate-x-full');
+                }
+            });
+        });
+
+        // --- Theme Toggle ---
+        function initThemeToggle() {
+            var themeToggle = document.getElementById('theme-toggle');
+            var savedTheme = localStorage.getItem('theme') || 'light';
+            
+            // Apply saved theme on load
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeToggle.textContent = '☀️';
+            } else {
+                document.body.classList.remove('dark-mode');
+                themeToggle.textContent = '🌙';
+            }
+            
+            // Toggle theme on button click
+            themeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                var isDarkMode = document.body.classList.contains('dark-mode');
+                localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+                themeToggle.textContent = isDarkMode ? '☀️' : '🌙';
+            });
+        }
+
+        // --- Initial Load ---
+        window.onload = function() {
+            generateIllustrationGrid(); // Initialize the illustration grid (now on the portfolio page)
+            generateAnimationGrid(); // Initialize the animation grid
+            initThemeToggle(); // Initialize theme toggle
+        }
+    </script>
+</body>
+</html>
